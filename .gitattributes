@@ -1,1 +1,3 @@
 sdk/**/* linguist-generated=true
+provider/go.sum linguist-generated=true
+provider/cmd/pulumi-resource-statsig/schema.json linguist-generated=true
