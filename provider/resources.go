@@ -37,6 +37,8 @@ const (
 	mainPkg = "statsig"
 	// modules:
 	mainMod = "index" // the statsig module
+	// Statsig's name in display casing: the Pulumi Registry display name and publisher, and the .NET root namespace.
+	brandName = "Statsig"
 )
 
 //go:embed cmd/pulumi-resource-statsig/bridge-metadata.json
@@ -50,14 +52,14 @@ func Provider() tfbridge.ProviderInfo {
 		//nolint:lll
 		P: pfbridge.ShimProvider(statsig.New()),
 
-		Name:    "statsig",
+		Name:    mainPkg,
 		Version: version.Version,
 		// DisplayName is a way to be able to change the casing of the provider name when being
 		// displayed on the Pulumi registry
-		DisplayName: "Statsig",
+		DisplayName: brandName,
 		// Change this to your personal name (or a company name) that you would like to be shown in
 		// the Pulumi Registry if this package is published there.
-		Publisher: "Statsig",
+		Publisher: brandName,
 		// LogoURL is optional but useful to help identify your package in the Pulumi Registry
 		// if this package is published there.
 		//
@@ -117,7 +119,7 @@ func Provider() tfbridge.ProviderInfo {
 			PackageReferences: map[string]string{
 				"Pulumi": "3.*",
 			},
-			RootNamespace: "Statsig",
+			RootNamespace: brandName,
 			Namespaces: map[string]string{
 				"statsig": "Pulumi",
 			},
